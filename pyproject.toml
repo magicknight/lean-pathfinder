@@ -1,0 +1,75 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lean-pathfinder"
+version = "4.1.0"
+description = "Purity-gated multi-corpus Lean 4 FTS5 RAG, proof-stripped API reader, cross-version theorem slicer, LEAP blueprint manager, and adversarial vacuity/axiom honesty auditor (CLI + MCP)."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+authors = [
+  { name = "Zhihua Liang", email = "liangzhihua@gmail.com" }
+]
+keywords = [
+  "lean4",
+  "mathlib",
+  "theorem-proving",
+  "formal-verification",
+  "autoformalization",
+  "mcp",
+  "rag",
+  "ai-for-math"
+]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Science/Research",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: Apache Software License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Scientific/Engineering :: Mathematics",
+  "Topic :: Software Development :: Quality Assurance"
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=7.4"]
+slicer = ["axiom-axle>=1.10.0"]
+mcp = ["lean-lsp-mcp>=0.33.0"]
+
+[project.urls]
+Homepage = "https://github.com/magicknight/lean-pathfinder"
+Repository = "https://github.com/magicknight/lean-pathfinder"
+Changelog = "https://github.com/magicknight/lean-pathfinder/blob/main/CHANGELOG.md"
+Issues = "https://github.com/magicknight/lean-pathfinder/issues"
+
+[project.scripts]
+pf-env = "pf_env:main"
+pf-fp-index = "pf_fp_index:main"
+pf-formal-papers-mcp = "pf_fp_mcp:main"
+pf-lean-lsp-mcp = "pf_fp_mcp:main_lean_lsp_mcp"
+pf-lean-explore-mcp = "pf_fp_mcp:main_lean_explore_mcp"
+pf-scout = "pf_scout:main"
+pf-slice = "pf_slice:main"
+pf-probe = "pf_probe:main"
+pf-repair = "pf_repair:main"
+pf-blueprint = "pf_blueprint:main"
+pf-audit = "pf_audit:main"
+
+[tool.setuptools]
+package-dir = { "" = "skills/lean4-pathfinder/scripts" }
+py-modules = [
+  "pf_audit",
+  "pf_blueprint",
+  "pf_env",
+  "pf_fp_index",
+  "pf_fp_mcp",
+  "pf_probe",
+  "pf_repair",
+  "pf_scout",
+  "pf_slice"
+]

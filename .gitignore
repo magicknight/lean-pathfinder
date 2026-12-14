@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ruff_cache/
+.venv/
+build/
+dist/
+*.egg-info/
+skills/lean4-pathfinder/scripts/*.egg-info/
+*.tmp
+*.log
+.DS_Store

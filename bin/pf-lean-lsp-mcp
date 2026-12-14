@@ -1,0 +1,29 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+export PATH="$HOME/.elan/bin:$HOME/.local/bin:$PATH"
+
+SOURCE="${BASH_SOURCE[0]}"
+while [[ -L "$SOURCE" ]]; do
+  DIR="$(cd -P "$(dirname "$SOURCE")" && pwd)"
+  SOURCE="$(readlink "$SOURCE")"
+  [[ "$SOURCE" != /* ]] && SOURCE="$DIR/$SOURCE"
+done
+SCRIPT_DIR="$(cd -P "$(dirname "$SOURCE")" && pwd)"
+
+PF_ENV="$SCRIPT_DIR/../skills/lean4-pathfinder/scripts/pf_env.py"
+if [[ -z "${LEAN_PROJECT_PATH:-}" ]] && [[ -f "$PF_ENV" ]]; then
+  RESOLVED="$(python3 "$PF_ENV" info --json 2>/dev/null | python3 -c 'import json,sys; d=json.load(sys.stdin); print((d.get("host") or {}).get("path",""))' 2>/dev/null || true)"
+  if [[ -n "$RESOLVED" ]]; then
+    export LEAN_PROJECT_PATH="$RESOLVED"
+  fi
+fi
+
+if [[ -n "${PF_LEAN_LSP_BIN:-}" ]] && [[ -x "${PF_LEAN_LSP_BIN}" ]]; then
+  exec "${PF_LEAN_LSP_BIN}" "$@"
+elif command -v lean-lsp-mcp >/dev/null 2>&1; then
+  exec lean-lsp-mcp "$@"
+else
+  echo "pf-lean-lsp-mcp: lean-lsp-mcp not found (install via 'pip install lean-lsp-mcp' or set PF_LEAN_LSP_BIN)" >&2
+  exit 127
+fi

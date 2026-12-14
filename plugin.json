@@ -1,0 +1,8 @@
+{
+  "name": "lean-pathfinder",
+  "version": "4.1.0",
+  "description": "Dual-Host Lean 4.29.1/4.36.0 derivation compass (lean-lsp-mcp v0.33.0 + axiom-axle v1.10.0), Plausible counterexample falsifier, unified 5.0M-decl / 24,223-paper fp_unified.sqlite FTS5 PURE RAG + 8-tool pf-formal-papers-mcp (fp_read_api, fp_global_scout L1/L2/L3 + structural rerank, fp_slice_decl), offline BFS + axle dependency slicer & v4.34.1->v4.36.0 cross-version porter (pf_slice.py), LEAP AND-OR blueprint routes & .pf_lemma_cache.json (pf_blueprint.py), and fail-closed FORALL-LEAN-AGENT Fresh Reviewer + megatheoremAx/import-all/init purity gates & isolated .olean Kernel.isDefEq lock (pf_audit.py).",
+  "logo": "assets/logo.svg",
+  "author": "magicknight",
+  "repository": "https://github.com/magicknight/lean-pathfinder"
+}

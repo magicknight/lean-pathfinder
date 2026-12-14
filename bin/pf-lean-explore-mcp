@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+export PATH="$HOME/.local/bin:$PATH"
+
+if [[ -n "${PF_LEAN_EXPLORE_BIN:-}" ]] && [[ -x "${PF_LEAN_EXPLORE_BIN}" ]]; then
+  LEAN_EXPLORE_BIN="${PF_LEAN_EXPLORE_BIN}"
+elif command -v lean-explore >/dev/null 2>&1; then
+  LEAN_EXPLORE_BIN="$(command -v lean-explore)"
+else
+  echo "pf-lean-explore-mcp: lean-explore not found (install via 'pip install lean-explore' or set PF_LEAN_EXPLORE_BIN)" >&2
+  exit 127
+fi
+
+LEAN_EXPLORE_PY="$(dirname "$LEAN_EXPLORE_BIN")/python"
+if [[ ! -x "$LEAN_EXPLORE_PY" ]]; then
+  LEAN_EXPLORE_PY="python3"
+fi
+
+BACKEND="api"
+if "$LEAN_EXPLORE_PY" -c \
+  "from lean_explore.config import Config; import sys; sys.exit(0 if (Config.ACTIVE_CACHE_PATH / 'lean_explore.db').is_file() else 1)" 2>/dev/null; then
+  BACKEND="local"
+fi
+
+exec "$LEAN_EXPLORE_BIN" mcp serve --backend "$BACKEND" "$@"

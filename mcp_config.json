@@ -1,0 +1,19 @@
+{
+  "mcpServers": {
+    "lean-lsp": {
+      "command": "pf-lean-lsp-mcp",
+      "args": []
+    },
+    "lean-explore": {
+      "command": "pf-lean-explore-mcp",
+      "args": []
+    },
+    "formal-papers": {
+      "command": "pf-formal-papers-mcp",
+      "args": []
+    },
+    "physlib": {
+      "url": "https://physlib.io/api/mcp"
+    }
+  }
+}
